@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinePrint Guard — 약관·공고 속 깨알 함정 검수</title>
+<style>
+:root{
+  --paper:#f5f2ea; --card:#fffdf8; --ink:#14181f; --muted:#5d6470; --line:#e2dccd;
+  --red:#c62828; --red-bg:#fdecea; --red-line:#f3b7b1;
+  --amber:#a14a05; --amber-bg:#fff4e0; --amber-line:#f2cf8f;
+  --green:#0b6b43; --green-bg:#e7f6ee; --green-line:#a9dcc1;
+  --blue:#1e40af; --blue-bg:#eaf1ff;
+  --shadow:0 1px 2px rgba(20,24,31,.05), 0 8px 24px rgba(20,24,31,.06);
+  --radius:16px;
+  --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK KR", monospace;
+  --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --serif:"Noto Serif CJK KR","Nanum Myeongjo",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.55;
+  background-image:radial-gradient(rgba(20,24,31,.045) 1px, transparent 1px); background-size:22px 22px;}
+a{color:var(--blue)}
+button{font-family:inherit}
+.wrap{max-width:1320px; margin:0 auto; padding:22px 24px 64px}
+
+/* ---------- header ---------- */
+header.top{display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:6px 2px 20px}
+.brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+.logo{width:46px; height:46px; border-radius:12px; background:var(--ink); color:#fff; display:grid; place-items:center; position:relative; overflow:hidden}
+.logo svg{display:block}
+.logo .strike{position:absolute; left:8px; right:8px; bottom:11px; height:5px; background:#ff5a4f; border-radius:2px}
+.brand h1{font-size:22px; margin:0; letter-spacing:-.02em; line-height:1.1}
+.brand .sub{font-size:12.5px; color:var(--muted); margin-top:2px}
+.spacer{flex:1}
+.chip{display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border:1px solid var(--line); border-radius:999px; background:var(--card); font-size:12.5px; color:var(--muted); white-space:nowrap}
+.chip b{color:var(--ink); font-weight:600}
+.dot{width:8px; height:8px; border-radius:50%; background:#9aa1ab; flex:none}
+.dot.ok{background:#12a150; box-shadow:0 0 0 3px rgba(18,161,80,.15)}
+.dot.warn{background:#e0902b; box-shadow:0 0 0 3px rgba(224,144,43,.15)}
+
+/* ---------- layout ---------- */
+.grid{display:grid; grid-template-columns:430px minmax(0,1fr); gap:22px; align-items:start}
+@media (max-width:1020px){ .grid{grid-template-columns:1fr} }
+.panel{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+.panel-h{display:flex; align-items:center; gap:10px; padding:14px 18px; border-bottom:1px solid var(--line)}
+.panel-h .num{font-family:var(--mono); font-size:12px; background:var(--ink); color:#fff; border-radius:6px; padding:2px 7px}
+.panel-h h2{font-size:15px; margin:0; letter-spacing:-.01em}
+.panel-h small{color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em}
+.panel-b{padding:16px 18px}
+
+/* ---------- sample cards ---------- */
+.samples{display:grid; gap:10px}
+.sample{display:flex; gap:12px; align-items:stretch; width:100%; text-align:left; background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:8px; cursor:pointer; transition:border-color .15s, box-shadow .15s, transform .05s}
+.sample:hover{border-color:#b9b09a}
+.sample:active{transform:translateY(1px)}
+.sample.active{border-color:var(--ink); box-shadow:0 0 0 2px rgba(20,24,31,.12)}
+.sample img{width:62px; height:78px; object-fit:cover; border-radius:8px; border:1px solid var(--line); flex:none; background:#eee}
+.sample .t{min-width:0; flex:1; display:flex; flex-direction:column; justify-content:center}
+.sample .t strong{font-size:13.5px; line-height:1.3; display:block}
+.sample .t span{font-size:12px; color:var(--muted); line-height:1.4; margin-top:3px; display:block}
+.badge{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; letter-spacing:.02em; border-radius:999px; padding:2px 8px; border:1px solid transparent; white-space:nowrap}
+.badge.TRAP{color:var(--red); background:var(--red-bg); border-color:var(--red-line)}
+.badge.CAUTION{color:var(--amber); background:var(--amber-bg); border-color:var(--amber-line)}
+.badge.PASS{color:var(--green); background:var(--green-bg); border-color:var(--green-line)}
+.sample .badge{align-self:flex-start; margin-top:4px}
+
+/* ---------- upload ---------- */
+.upload{margin-top:14px; border:1.5px dashed #c9c1ae; border-radius:12px; padding:14px; text-align:center; background:#fbf9f3; cursor:pointer; transition:border-color .15s, background .15s}
+.upload:hover, .upload.drag{border-color:var(--ink); background:#fff}
+.upload input{display:none}
+.upload .big{font-size:13.5px; font-weight:600}
+.upload .small{font-size:12px; color:var(--muted); margin-top:2px}
+.ctx-row{margin-top:12px}
+.ctx-row label{display:block; font-size:12px; color:var(--muted); margin-bottom:4px}
+.ctx-row input{width:100%; border:1px solid var(--line); border-radius:10px; padding:9px 11px; font-size:13px; background:#fff; color:var(--ink); outline:none}
+.ctx-row input:focus{border-color:var(--ink)}
+
+.preview{margin-top:14px; position:relative}
+.preview img{width:100%; display:block; border-radius:12px; border:1px solid var(--line); background:#fff}
+.preview .cap{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; font-size:12px; color:var(--muted)}
+
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:12px; padding:12px 16px; font-size:14px; font-weight:700; cursor:pointer; transition:filter .15s, transform .05s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ink); color:#fff; width:100%}
+.btn.primary:hover{filter:brightness(1.15)}
+.btn.primary:disabled{opacity:.5; cursor:not-allowed}
+.btn.ghost{background:#fff; border:1.5px solid var(--ink); color:var(--ink)}
+.btn.ghost:hover{background:#f1eee5}
+.btn.small{padding:8px 12px; font-size:12.5px; border-radius:10px}
+.btn-row{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap}
+.btn-row .btn{flex:1}
+
+/* ---------- result ---------- */
+.empty{padding:46px 26px; text-align:center; color:var(--muted)}
+.empty h3{color:var(--ink); font-size:17px; margin:0 0 6px}
+.empty p{max-width:430px; margin:0 auto; font-size:13.5px}
+.verdict{border-radius:14px; padding:18px 20px; border:1.5px solid var(--line); background:#fff; position:relative; overflow:hidden}
+.verdict.TRAP{background:var(--red-bg); border-color:var(--red-line)}
+.verdict.CAUTION{background:var(--amber-bg); border-color:var(--amber-line)}
+.verdict.PASS{background:var(--green-bg); border-color:var(--green-line)}
+.verdict .v-top{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.verdict .v-label{font-size:38px; font-weight:900; letter-spacing:-.01em; line-height:1}
+.verdict.TRAP .v-label{color:var(--red)}
+.verdict.CAUTION .v-label{color:var(--amber)}
+.verdict.PASS .v-label{color:var(--green)}
+.verdict .v-sub{font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-weight:700}
+.verdict .v-reason{margin:10px 0 0; font-size:14.5px; font-weight:600}
+.verdict .v-meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.pill{display:inline-flex; align-items:center; gap:6px; font-size:12px; background:rgba(255,255,255,.7); border:1px solid rgba(20,24,31,.12); border-radius:999px; padding:4px 10px; color:var(--ink)}
+.pill b{font-weight:700}
+.tally{display:flex; gap:6px; margin-left:auto; align-items:center}
+.tally .seg{height:8px; border-radius:4px; min-width:12px}
+
+.summary{margin-top:14px; font-size:14.5px; line-height:1.65}
+.deadline{margin-top:14px; display:flex; gap:14px; align-items:flex-start; border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:#fff}
+.deadline .cal{width:44px; height:44px; border-radius:10px; background:var(--ink); color:#fff; display:grid; place-items:center; flex:none; font-size:20px}
+.deadline .k{font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:700}
+.deadline .v{font-size:18px; font-weight:800; letter-spacing:-.01em}
+.deadline .n{font-size:12.5px; color:var(--muted); margin-top:3px}
+
+section.block{margin-top:22px}
+.block-h{display:flex; align-items:baseline; gap:10px; margin:0 0 10px}
+.block-h h3{font-size:16px; margin:0; letter-spacing:-.01em}
+.block-h small{font-size:11.5px; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); font-weight:700}
+.block-h .count{margin-left:auto; font-family:var(--mono); font-size:12px; color:var(--muted)}
+
+.trap{border:1px solid var(--line); border-left:5px solid #9aa1ab; border-radius:12px; background:#fff; padding:14px 16px 14px 16px; margin-bottom:10px}
+.trap.high{border-left-color:var(--red)}
+.trap.medium{border-left-color:#e0902b}
+.trap.low{border-left-color:#7b8798}
+.trap-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.sev{font-size:11px; font-weight:800; letter-spacing:.04em; border-radius:6px; padding:2px 7px; text-transform:uppercase}
+.sev.high{background:var(--red); color:#fff}
+.sev.medium{background:#e0902b; color:#fff}
+.sev.low{background:#e3e7ee; color:#3a4453}
+.cat{font-family:var(--mono); font-size:11.5px; color:var(--muted); background:#f3f0e7; border-radius:6px; padding:2px 7px}
+.trap h4{font-size:15px; margin:8px 0 8px; letter-spacing:-.01em}
+.quote{margin:0; padding:10px 12px 10px 14px; background:#faf7f0; border-left:3px solid var(--red-line); border-radius:0 8px 8px 0; font-family:var(--serif); font-size:14px; line-height:1.6; color:#2a2f38; position:relative}
+.trap.low .quote, .trap.medium .quote{border-left-color:#e3c58e}
+.quote mark{background:#ffd9d4; color:inherit; padding:1px 2px; border-radius:2px}
+.why{font-size:13.5px; margin:10px 0 0; color:#2a2f38}
+.act{font-size:13px; margin:8px 0 0; padding:8px 10px; background:var(--blue-bg); border-radius:8px; color:#172554}
+.act b{font-weight:700}
+
+.reqs{display:grid; gap:8px}
+.req{display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:#fff}
+.req .flag{flex:none; font-size:11px; font-weight:800; border-radius:6px; padding:2px 7px; margin-top:1px}
+.req .flag.must{background:var(--red-bg); color:var(--red); border:1px solid var(--red-line)}
+.req .flag.opt{background:#eef1f6; color:#4b5563}
+.req .item{font-weight:700; font-size:13.5px}
+.req .detail{font-size:12.5px; color:var(--muted); margin-top:1px}
+
+ol.checklist{margin:0; padding:0; list-style:none; display:grid; gap:6px}
+ol.checklist li{display:flex; gap:10px; align-items:flex-start; padding:9px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; cursor:pointer; font-size:13.5px}
+ol.checklist li .box{width:18px; height:18px; border:1.5px solid #9aa1ab; border-radius:5px; flex:none; margin-top:1px; display:grid; place-items:center; font-size:12px; color:#fff}
+ol.checklist li.done{color:var(--muted); text-decoration:line-through}
+ol.checklist li.done .box{background:var(--green); border-color:var(--green)}
+ol.checklist li.done .box::after{content:"✓"}
+
+.meta-foot{margin-top:22px; border-top:1px dashed var(--line); padding-top:12px; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:11.5px; color:var(--muted); font-family:var(--mono)}
+.meta-foot b{color:#2a2f38; font-weight:600}
+.uncertain{margin-top:10px; font-size:12.5px; color:var(--amber); background:var(--amber-bg); border:1px solid var(--amber-line); border-radius:10px; padding:8px 12px}
+
+.loading{padding:34px 20px; text-align:center; color:var(--muted)}
+.spinner{width:34px; height:34px; border-radius:50%; border:3px solid #ddd6c5; border-top-color:var(--ink); margin:0 auto 12px; animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.err{border:1px solid var(--red-line); background:var(--red-bg); color:var(--red); border-radius:12px; padding:12px 14px; font-size:13.5px}
+.mode-tag{font-size:11px; font-weight:700; border-radius:6px; padding:2px 7px; background:#eef1f6; color:#3a4453}
+.mode-tag.live{background:#e7f6ee; color:var(--green)}
+.section-title{font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-weight:800; margin:22px 0 8px}
+footer.page{margin-top:36px; text-align:center; font-size:11.5px; color:var(--muted)}
+@media print{ body{background:#fff} .left-col, header.top .chip, .btn{display:none!important} .grid{display:block} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="/">
+    <div class="logo" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 9h16M4 13h9M4 17h6"/><circle cx="16.5" cy="16.5" r="3.5"/><path d="M19.2 19.2 22 22"/></svg>
+      <div class="strike"></div>
+    </div>
+    <div>
+      <h1>FinePrint Guard</h1>
+      <div class="sub">약관·공고·숙소 취소규정 속 깨알 함정을 읽어내는 비전 검수 에이전트</div>
+    </div>
+  </a>
+  <div class="spacer"></div>
+  <div class="chip" id="modelChip"><span class="dot ok"></span><b>nvidia/Nemotron-3.5-Super-VL</b> · Nebius Token Factory (direct)</div>
+  <div class="chip" id="apiChip"><span class="dot" id="apiDot"></span><span id="apiText">연결 확인 중…</span></div>
+</header>
+
+<div class="grid">
+  <!-- ===================== LEFT: input ===================== -->
+  <div class="left-col">
+    <div class="panel">
+      <div class="panel-h"><span class="num">01</span><h2>검사할 문서 <small>Input</small></h2></div>
+      <div class="panel-b">
+        <div class="samples" id="samples"></div>
+
+        <label class="upload" id="dropZone" for="fileInput">
+          <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp">
+          <div class="big">＋ 이미지 업로드 · 드래그 앤 드롭</div>
+          <div class="small">공모전 포스터 · 약관 화면 · 예약/결제 스크린샷 (PNG·JPG·WEBP, 10MB 이하)</div>
+        </label>
+
+        <div class="ctx-row">
+          <label for="ctxInput">추가 맥락 (선택) — 예: "나는 대학생, 경기도 거주" / "환불받고 싶어"</label>
+          <input id="ctxInput" type="text" placeholder="모델에게 함께 알려줄 상황" maxlength="400">
+        </div>
+
+        <div class="preview" id="previewBox" hidden>
+          <img id="previewImg" alt="선택한 문서 미리보기">
+          <div class="cap"><span id="previewName"></span><span id="previewSize"></span></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="runBtn" disabled>Nemotron으로 실시간 검사</button>
+        </div>
+        <div class="btn-row" id="cacheBtnRow" hidden>
+          <button class="btn ghost small" id="cachedBtn">저장된 실측 결과 보기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== RIGHT: result ===================== -->
+  <div class="panel" id="resultPanel">
+    <div class="panel-h"><span class="num">02</span><h2>판정 결과 <small>Fine-print audit</small></h2>
+      <span class="spacer" style="flex:1"></span>
+      <span class="mode-tag" id="modeTag" hidden></span>
+    </div>
+    <div class="panel-b" id="resultBody">
+      <div class="empty">
+        <h3>왼쪽에서 문서를 고르거나 이미지를 올려 주세요</h3>
+        <p>샘플 3종은 실제 <b>NVIDIA Nemotron 3.5 Super VL</b>(Nebius Token Factory 직접 호출)로 이미 판독한 결과를 담고 있어 API 키 없이도 바로 미리볼 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="page">FinePrint Guard · MVP — vision-language fine-print auditor on Nebius Token Factory + NVIDIA Nemotron 3.5 Super VL · 샘플 문서는 모두 가상의 데모용 자료입니다.</footer>
+</div>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const state = {
+  samples: [],
+  current: null,      // {kind:'sample', id, title, image_url} | {kind:'upload', dataUrl, name, size, mime}
+  health: null,
+  busy: false
+};
+
+const SEV_KO = {high:"높음 · HIGH", medium:"보통 · MEDIUM", low:"낮음 · LOW"};
+const VERDICT_SUB = {TRAP:"함정 감지 · TRAP", CAUTION:"주의 필요 · CAUTION", PASS:"이상 없음 · PASS"};
+
+function categoryLabel(c){ return String(c || "other").replace(/_/g," "); }
+
+async function jfetch(url, opts){
+  const r = await fetch(url, opts);
+  let data = null;
+  try { data = await r.json(); } catch(e){}
+  if(!r.ok){ const msg = (data && (data.error || data.message)) || ("HTTP " + r.status); throw new Error(msg); }
+  return data;
+}
+
+async function boot(){
+  try { state.health = await jfetch("/api/health"); } catch(e){ state.health = null; }
+  const dot = $("#apiDot"), txt = $("#apiText");
+  if(state.health){
+    if(state.health.api_key_configured){ dot.classList.add("ok"); txt.textContent = "실시간 API 연결됨"; }
+    else { dot.classList.add("warn"); txt.textContent = "캐시 데모 모드 (API 키 미설정)"; }
+    if(state.health.model) $("#modelChip").innerHTML = '<span class="dot ok"></span><b>' + esc(state.health.model) + '</b> · ' + esc(state.health.provider || "Nebius Token Factory (direct)");
+  } else { txt.textContent = "서버 상태 확인 실패"; }
+
+  const res = await jfetch("/api/samples");
+  state.samples = res.samples || [];
+  renderSamples();
+  if(state.samples.length){ selectSample(state.samples[0].id); }
+}
+
+function renderSamples(){
+  const box = $("#samples");
+  box.innerHTML = state.samples.map(s => `
+    <button class="sample" data-id="${esc(s.id)}" type="button">
+      <img src="${esc(s.image_url)}" alt="" loading="lazy">
+      <div class="t">
+        <strong>${esc(s.title.ko)}</strong>
+        <span>${esc(s.blurb.ko)}</span>
+        ${s.has_cached_result ? `<span class="badge ${esc(s.cached_verdict||"")}">미리보기 ${esc(s.cached_verdict||"")}</span>` : ""}
+      </div>
+    </button>`).join("");
+  box.querySelectorAll(".sample").forEach(b => b.addEventListener("click", () => selectSample(b.dataset.id)));
+}
+
+function markActive(id){
+  document.querySelectorAll(".sample").forEach(b => b.classList.toggle("active", b.dataset.id === id));
+}
+
+async function selectSample(id){
+  const s = state.samples.find(x => x.id === id); if(!s) return;
+  markActive(id);
+  state.current = {kind:"sample", id:s.id, title:s.title.ko, image_url:s.image_url};
+  $("#previewBox").hidden = false;
+  $("#previewImg").src = s.image_url;
+  $("#previewName").textContent = s.title.ko;
+  $("#previewSize").textContent = "샘플 문서";
+  $("#runBtn").disabled = false;
+  $("#cacheBtnRow").hidden = !s.has_cached_result;
+  if(s.has_cached_result){
+    try { const cached = await jfetch(`/api/samples/${s.id}/result`); renderResult(cached, "cached"); }
+    catch(e){ renderError(e.message); }
+  } else {
+    $("#resultBody").innerHTML = `<div class="empty"><h3>이 샘플에는 저장된 결과가 없습니다</h3><p>“Nemotron으로 실시간 검사”를 눌러 주세요.</p></div>`;
+  }
+}
+
+function handleFile(file){
+  if(!file) return;
+  if(!/^image\/(png|jpeg|webp|gif|bmp)$/.test(file.type)){ renderError("지원하지 않는 형식입니다. PNG·JPG·WEBP·GIF·BMP 이미지를 올려 주세요."); return; }
+  if(file.size > 10*1024*1024){ renderError("이미지가 10MB를 넘습니다. 더 작은 파일을 올려 주세요."); return; }
+  const fr = new FileReader();
+  fr.onload = () => {
+    markActive(null);
+    state.current = {kind:"upload", dataUrl:fr.result, name:file.name, size:file.size, mime:file.type};
+    $("#previewBox").hidden = false;
+    $("#previewImg").src = fr.result;
+    $("#previewName").textContent = file.name;
+    $("#previewSize").textContent = (file.size/1024).toFixed(0) + " KB";
+    $("#runBtn").disabled = false;
+    $("#cacheBtnRow").hidden = true;
+    $("#resultBody").innerHTML = `<div class="empty"><h3>준비 완료: ${esc(file.name)}</h3><p>“Nemotron으로 실시간 검사”를 누르면 약 15초 안에 깨알 함정 리포트가 나옵니다.</p></div>`;
+  };
+  fr.readAsDataURL(file);
+}
+
+async function runLive(){
+  if(state.busy || !state.current) return;
+  state.busy = true;
+  const btn = $("#runBtn"); const old = btn.textContent;
+  btn.disabled = true; btn.textContent = "분석 중…";
+  $("#cacheBtnRow").hidden = true;
+  $("#modeTag").hidden = true;
+  $("#resultBody").innerHTML = `<div class="loading"><div class="spinner"></div><b>Nemotron 3.5 Super VL이 깨알 글씨를 판독하는 중…</b><br><span style="font-size:12.5px">이미지 → 추론 → 구조화 JSON (보통 10~20초)</span></div>`;
+
+  const ctx = $("#ctxInput").value.trim();
+  const body = state.current.kind === "sample"
+    ? {sample_id: state.current.id, context: ctx}
+    : {image_data_url: state.current.dataUrl, context: ctx};
+
+  try {
+    const data = await jfetch("/api/analyze", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+    renderResult(data, "live");
+  } catch(e){
+    renderError(e.message || String(e));
+  } finally {
+    state.busy = false; btn.disabled = false; btn.textContent = old;
+    if(state.current && state.current.kind === "sample"){
+      const s = state.samples.find(x => x.id === state.current.id);
+      $("#cacheBtnRow").hidden = !(s && s.has_cached_result);
+    }
+  }
+}
+
+function renderError(msg){
+  $("#modeTag").hidden = true;
+  $("#resultBody").innerHTML = `<div class="err"><b>검사하지 못했습니다.</b><br>${esc(msg)}</div>`;
+}
+
+function renderResult(payload, mode){
+  const r = payload.result || {}; const m = payload.meta || {};
+  const traps = Array.isArray(r.traps) ? r.traps : [];
+  const reqs = Array.isArray(r.requirements) ? r.requirements : [];
+  const list = Array.isArray(r.checklist) ? r.checklist : [];
+  const v = (r.verdict || "CAUTION").toUpperCase();
+
+  const nHigh = traps.filter(t => t.severity === "high").length;
+  const nMed  = traps.filter(t => t.severity === "medium").length;
+  const nLow  = traps.filter(t => t.severity === "low").length;
+  const tally = `<div class="tally" title="high / medium / low">
+      ${nHigh ? `<span class="seg" style="width:${nHigh*10}px;background:var(--red)"></span>` : ""}
+      ${nMed  ? `<span class="seg" style="width:${nMed*10}px;background:#e0902b"></span>` : ""}
+      ${nLow  ? `<span class="seg" style="width:${nLow*10}px;background:#aab4c3"></span>` : ""}
+    </div>`;
+
+  const tag = $("#modeTag");
+  tag.hidden = false;
+  tag.className = "mode-tag" + (mode === "live" ? " live" : "");
+  tag.textContent = mode === "live" ? "LIVE · 방금 실행" : "CACHED · 실측 캐시";
+
+  const html = [];
+  html.push(`
+    <div class="verdict ${esc(v)}">
+      <div class="v-top">
+        <div class="v-label">${esc(v)}</div>
+        <div class="v-sub">${esc(VERDICT_SUB[v] || v)}</div>
+        ${tally}
+      </div>
+      <p class="v-reason">${esc(r.verdict_reason || "")}</p>
+      <div class="v-meta">
+        <span class="pill">문서 유형 <b>${esc(r.document_type || "other")}</b></span>
+        ${r.deadline_kst ? `<span class="pill">마감 <b>${esc(r.deadline_kst)}</b></span>` : `<span class="pill">마감 <b>표기 없음</b></span>`}
+        <span class="pill">판독 신뢰도 <b>${esc(r.confidence || "-")}</b></span>
+        <span class="pill">함정 <b>${traps.length}개</b> (높음 ${nHigh} · 보통 ${nMed} · 낮음 ${nLow})</span>
+      </div>
+    </div>
+    ${r.summary ? `<p class="summary">${esc(r.summary)}</p>` : ""}
+    ${r.deadline_kst ? `<div class="deadline"><div class="cal">⏰</div><div><div class="k">마감 시각 · KST (UTC+9)</div><div class="v">${esc(r.deadline_kst)}</div>${r.deadline_note ? `<div class="n">${esc(r.deadline_note)}</div>` : ""}</div></div>` : ""}
+  `);
+
+  if(traps.length){
+    html.push(`<section class="block"><div class="block-h"><h3>숨은 함정</h3><small>Traps &amp; fine print</small><span class="count">${traps.length}</span></div>`);
+    html.push(traps.map((t, i) => `
+      <div class="trap ${esc(t.severity || "medium")}">
+        <div class="trap-top">
+          <span class="sev ${esc(t.severity || "medium")}">${esc(SEV_KO[t.severity] || t.severity || "MEDIUM")}</span>
+          <span class="cat">${esc(categoryLabel(t.category))}</span>
+          <span class="cat" style="background:#fff">${esc(t.id || ("T" + (i+1)))}</span>
+        </div>
+        <h4>${esc(t.title || "")}</h4>
+        ${t.quote ? `<blockquote class="quote"><mark>“${esc(t.quote)}”</mark></blockquote>` : ""}
+        ${t.why_it_matters ? `<p class="why">${esc(t.why_it_matters)}</p>` : ""}
+        ${t.recommended_action ? `<p class="act"><b>→ 대응:</b> ${esc(t.recommended_action)}</p>` : ""}
+      </div>`).join(""));
+    html.push(`</section>`);
+  } else {
+    html.push(`<section class="block"><div class="block-h"><h3>숨은 함정</h3><small>Traps</small></div><p class="why">이 문서에서 눈에 띄는 숨은 함정을 찾지 못했습니다.</p></section>`);
+  }
+
+  if(reqs.length){
+    html.push(`<section class="block"><div class="block-h"><h3>필수 준비물 · 조건</h3><small>Requirements</small><span class="count">${reqs.length}</span></div><div class="reqs">`);
+    html.push(reqs.map(q => `
+      <div class="req">
+        <span class="flag ${q.required ? "must" : "opt"}">${q.required ? "필수" : "선택"}</span>
+        <div><div class="item">${esc(q.item || "")}</div>${q.detail ? `<div class="detail">${esc(q.detail)}</div>` : ""}</div>
+      </div>`).join(""));
+    html.push(`</div></section>`);
+  }
+
+  if(list.length){
+    html.push(`<section class="block"><div class="block-h"><h3>다음 행동 체크리스트</h3><small>Next actions</small><span class="count">${list.length}</span></div><ol class="checklist">`);
+    html.push(list.map((c, i) => `<li data-i="${i}"><span class="box"></span><span>${esc(c)}</span></li>`).join(""));
+    html.push(`</ol></section>`);
+  }
+
+  if(Array.isArray(r.uncertain) && r.uncertain.length){
+    html.push(`<div class="uncertain"><b>판독이 불확실한 부분:</b> ${esc(r.uncertain.join(" / "))}</div>`);
+  }
+
+  const u = m.usage || {};
+  html.push(`<div class="meta-foot">
+      <span>model <b>${esc(m.model || "-")}</b></span>
+      <span>latency <b>${m.latency_ms != null ? esc(m.latency_ms) + " ms" : "-"}</b></span>
+      <span>tokens <b>${esc(u.total_tokens ?? "-")}</b> (in ${esc(u.prompt_tokens ?? "-")} / out ${esc(u.completion_tokens ?? "-")}${u.reasoning_tokens ? " · reasoning " + esc(u.reasoning_tokens) : ""})</span>
+      <span>image <b>${esc((u.image_tokens ?? "-"))} tok</b></span>
+      <span>at <b>${esc(m.generated_at || "-")}</b></span>
+      <span>req <b>${esc(m.request_id || "-")}</b></span>
+    </div>`);
+
+  $("#resultBody").innerHTML = html.join("");
+  document.querySelectorAll("ol.checklist li").forEach(li => li.addEventListener("click", () => li.classList.toggle("done")));
+  $("#resultPanel").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+// ---- events ----
+$("#runBtn").addEventListener("click", runLive);
+$("#cachedBtn").addEventListener("click", () => { if(state.current && state.current.kind === "sample") selectSample(state.current.id); });
+$("#fileInput").addEventListener("change", e => handleFile(e.target.files[0]));
+const dz = $("#dropZone");
+["dragenter","dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("drag"); }));
+["dragleave","drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("drag"); }));
+dz.addEventListener("drop", e => { const f = e.dataTransfer.files && e.dataTransfer.files[0]; if(f) handleFile(f); });
+
+boot();
+</script>
+</body>
+</html>

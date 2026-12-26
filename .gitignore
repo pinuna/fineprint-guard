@@ -1,0 +1,20 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# runtime cache / logs
+cache/
+*.log
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# os / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

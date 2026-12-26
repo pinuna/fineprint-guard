@@ -1,0 +1,38 @@
+[
+  {
+    "id": "contest_poster",
+    "image": "contest_poster.png",
+    "title": {
+      "ko": "공모전 포스터 — 깨알 유의사항",
+      "en": "Contest poster — fine-print rules"
+    },
+    "blurb": {
+      "ko": "1,000만 원 상금 포스터. 작은 글씨 속 UTC 마감·대면 발표·AI 금지·추천인 코드를 찾아낸다.",
+      "en": "A ₩10M prize poster. Under the small print: UTC deadline, in-person pitch, AI ban, referral code."
+    }
+  },
+  {
+    "id": "hotel_cancellation",
+    "image": "hotel_cancellation.png",
+    "title": {
+      "ko": "숙소 예약 — '무료 취소'의 함정",
+      "en": "Hotel booking — the 'free cancellation' trap"
+    },
+    "blurb": {
+      "ko": "초록색 '무료 취소' 배지 아래 숨은 성수기 100% 위약금과 환불 제외 항목.",
+      "en": "Behind the green 'free cancellation' badge: peak-season 100% penalty and non-refundable fees."
+    }
+  },
+  {
+    "id": "suspicious_checkout",
+    "image": "suspicious_checkout.png",
+    "title": {
+      "ko": "경품 이벤트 — 추천코드·자동결제 의심 화면",
+      "en": "Giveaway screen — referral code & auto-billing"
+    },
+    "blurb": {
+      "ko": "신분증·카드 사진 요구, 자동 가입 유료 멤버십, 보증금, 단축링크가 깔린 응모 화면.",
+      "en": "ID/card photo uploads, an auto-enrolled paid membership, an upfront deposit and a short link."
+    }
+  }
+]

@@ -1,0 +1,129 @@
+{
+  "result": {
+    "document_type": "accommodation_terms",
+    "title": "오션브리즈 리조트 · 디럭스 오션뷰 스위트",
+    "language": "ko",
+    "verdict": "TRAP",
+    "verdict_reason": "무료 취소 표시에도 불구하고 리조트피와 청소비는 환불되지 않으며, 성수기·당일 취소·노쇼·천재지변 등 여러 상황에서 위약금이 부과되고, 취소 불가 특가 요금이 결제 후 이메일로만 안내되어 소비자가 불리한 조건을 사전에 인지하기 어렵습니다.",
+    "summary": "STAYNEST 예약 확인 페이지로, 오션브리즈 리조트 디럭스 오션뷰 스위트 2박(2027.2.13~15) 예약 정보와 취소·환불 규정을 담고 있습니다. 무료 취소 마감은 2027.2.12(금) 18:00이며, 객실 요금 외 리조트피와 청소비는 환불 제외, 성수기·당일 취소·노쇼 시 100% 위약금, 천재지변에도 최대 30% 부과 등 엄격한 제한이 있습니다.",
+    "deadline_kst": "2027-02-12 18:00 KST",
+    "deadline_note": "원문: '무료 취소 2027. 2. 12.(금) 18:00까지'. 한국어 문서이므로 이미 KST 기준이며 별도 시간대 변환 불필요.",
+    "traps": [
+      {
+        "id": "T1",
+        "severity": "high",
+        "category": "hidden_penalty",
+        "title": "성수기 예약 시 취소·변경에 100% 위약금 부과",
+        "quote": "성수기(2/13~2/15) 예약은 체크인 14일 전부터 취소·변경 시 총 숙박요금의 100%가 위약금으로 청구됩니다. 화면의 '무료 취소' 표시와 무관하게 적용됩니다.",
+        "why_it_matters": "화면에 '무료 취소'가 표시되어 있어도 성수기 예약은 체크인 14일 전부터 전액 위약금이 적용되므로, 소비자가 무료 취소 가능 기간으로 오인해 큰 금액을 지불할 수 있습니다.",
+        "recommended_action": "예약 전에 성수기 적용 여부와 실제 취소 가능 시한을 반드시 확인하고, 취소 시 부과될 총 위약금 액수를 계산해 보십시오."
+      },
+      {
+        "id": "T2",
+        "severity": "high",
+        "category": "hidden_penalty",
+        "title": "취소 불가 특가 요금이 적용될 수 있으며 결제 후 이메일로만 안내",
+        "quote": "본 예약에는 취소 불가 특가 요금이 적용되었을 수 있으며, 요금 유형은 결제 완료 후 이메일로만 안내됩니다.",
+        "why_it_matters": "",
+        "recommended_action": "결제 전에 요금 유형(환불 가능/취소 불가)을 명시적으로 확인 요구하고, 특가 요금 적용 시 취소 불가 조건을 숙지하십시오."
+      },
+      {
+        "id": "T3",
+        "severity": "high",
+        "category": "hidden_penalty",
+        "title": "천재지변·질병 등 불가항력에도 최대 30% 위약금 부과",
+        "quote": "천재지변, 항공기 결항, 질병 등의 사유로 취소하더라도 위약금은 최대 30%가 부과되며, 증빙을 제출해도 면제되지 않습니다.",
+        "why_it_matters": "",
+        "recommended_action": "예약 시 여행자보험 가입 여부와 불가항력 취소 시 실제 부담 위약금 비율을 확인하십시오."
+      },
+      {
+        "id": "T4",
+        "severity": "high",
+        "category": "hidden_penalty",
+        "title": "체크인 당일 취소 또는 노쇼 시 객실 요금 전액과 리조트피 100% 청구",
+        "quote": "체크인 당일 취소 또는 노쇼(No-show) 시 객실 요금 전액과 리조트 피 100%가 청구됩니다.",
+        "why_it_matters": "",
+        "recommended_action": "무료 취소 마감일(2027.2.12 18:00) 이전에 취소 여부를 결정하고, 당일 취소는 피하십시오."
+      },
+      {
+        "id": "T5",
+        "severity": "high",
+        "category": "fee_exclusion",
+        "title": "리조트피와 청소비는 무료 취소에도 환불되지 않음",
+        "quote": "'무료 취소' 표시는 객실 요금(520,000원)에만 적용되며, 리조트 피 140,000원과 청소비 180,000원은 취소 시에도 환불되지 않습니다.",
+        "why_it_matters": "",
+        "recommended_action": "취소 시 실제로 환불받을 금액(객실 요금만 가능)을 계산해 보고, 리조트피와 청소비 환불 불가 조건을 확인하십시오."
+      },
+      {
+        "id": "T6",
+        "severity": "medium",
+        "category": "hidden_penalty",
+        "title": "체크인 24시간 후 예약 변경 불가 및 조기 체크아웃 시 잔여 요금 환불 불가",
+        "quote": "체크인 24시간 경과 후에는 예약 변경이 불가하며, 조기 체크아웃 시 잔여 숙박 요금은 환불되지 않습니다.",
+        "why_it_matters": "",
+        "recommended_action": "체크인 전 일정을 확정하고, 조기 체크아웃 가능성이 있다면 해당 약관을 숙지하십시오."
+      },
+      {
+        "id": "T7",
+        "severity": "medium",
+        "category": "hidden_penalty",
+        "title": "예약 시 사용한 포인트는 환불되지 않음",
+        "quote": "취소 수수료는 영업일 기준 7~14일 이내에 카드사 정책에 따라 환급되며, 예약 시 사용한 포인트는 환불되지 않습니다.",
+        "why_it_matters": "",
+        "recommended_action": "포인트 사용 예약 시 취소 환불액에서 포인트 차감 여부를 확인하고, 환불 소요 기간을 감안하십시오."
+      },
+      {
+        "id": "T8",
+        "severity": "medium",
+        "category": "upfront_fee",
+        "title": "체크인 시 1인당 50,000원 보증금 사전 승인",
+        "quote": "체크인 시 1인당 보증금 50,000원이 별도로 카드에 사전 승인되며, 퇴실 후 7일 이내에 해제됩니다.",
+        "why_it_matters": "",
+        "recommended_action": "체크인 시 카드 한도에 보증금 포함 여부를 확인하고, 퇴실 후 승인 해제 여부를 체크하십시오."
+      }
+    ],
+    "requirements": [
+      {
+        "item": "체크인 시 보증금",
+        "detail": "1인당 50,000원 카드 사전 승인 (퇴실 후 7일 이내 해제)",
+        "required": true
+      },
+      {
+        "item": "취소 가능 여부 확인",
+        "detail": "성수기(2/13~2/15) 및 취소 불가 특가 요금 적용 여부",
+        "required": true
+      }
+    ],
+    "checklist": [
+      "무료 취소 마감일(2027.2.12 금 18:00 KST) 전에 취소 여부 결정하기",
+      "성수기(2/13~15) 예약 시 취소·변경 위약금 100% 적용 여부 확인하기",
+      "리조트피 140,000원과 청소비 180,000원이 환불 불가임을 숙지하기",
+      "결제 후 이메일로 통보되는 요금 유형(취소 불가 특가 가능성) 확인하기",
+      "체크인 시 1인당 50,000원 보증금 카드 승인 준비하기",
+      "취소 시 포인트는 환불되지 않으며 카드 환불에 7~14일 소요됨을 기억하기"
+    ],
+    "confidence": "high",
+    "uncertain": []
+  },
+  "meta": {
+    "model": "nvidia/Nemotron-3.5-Super-VL",
+    "requested_model": "nvidia/Nemotron-3.5-Super-VL",
+    "provider": "Nebius Token Factory (direct)",
+    "base_url": "https://api.tokenfactory.nebius.com/v1",
+    "request_id": "chatcmpl-bc27063273dec8d6",
+    "finish_reason": "stop",
+    "latency_ms": 18716,
+    "reasoning_effort": "low",
+    "usage": {
+      "prompt_tokens": 2849,
+      "completion_tokens": 8579,
+      "total_tokens": 11428,
+      "reasoning_tokens": 6164,
+      "image_tokens": 1532
+    },
+    "generated_at": "2026-12-26 15:12:47 KST",
+    "image_sha256": "3f43f5e19838e3e1",
+    "image_bytes": 197814,
+    "mode": "live"
+  }
+}
